@@ -31,6 +31,7 @@
       </div>
     </section>
 
+    <noscript><p class="storage-message">Ders ve görevleri kullanmak için JavaScript’i etkinleştir.</p></noscript>
     <p id="storage-message" class="storage-message" role="alert" hidden></p>
     <p id="announcement" class="visually-hidden" role="status"></p>
 
@@ -39,15 +40,17 @@
         <h2 id="courses-title">Dersler</h2>
 
         <form id="course-form" novalidate>
-          <label id="course-name-label" for="course-name">Ders adı</label>
-          <div class="course-fields">
-            <input id="course-name" name="course" placeholder="Örn. Matematik" maxlength="60"
-              aria-describedby="course-error" required>
-            <div class="course-actions">
-              <button id="course-cancel" class="cancel-button" type="button" hidden>Vazgeç</button>
-              <button id="course-submit" class="button" type="submit">Ders ekle</button>
+          <fieldset id="course-fields" class="course-form-fields" disabled>
+            <label id="course-name-label" for="course-name">Ders adı</label>
+            <div class="course-fields">
+              <input id="course-name" placeholder="Örn. Matematik" maxlength="60"
+                aria-describedby="course-error" required>
+              <div class="course-actions">
+                <button id="course-cancel" class="cancel-button" type="button" hidden>Vazgeç</button>
+                <button id="course-submit" class="button" type="submit">Ders ekle</button>
+              </div>
             </div>
-          </div>
+          </fieldset>
           <p id="course-error" class="form-error" hidden></p>
         </form>
 
@@ -63,23 +66,23 @@
             <legend id="task-form-label" class="visually-hidden">Yeni görev</legend>
             <div class="task-course-field">
               <label for="task-course">Ders</label>
-              <select id="task-course" name="course" required>
+              <select id="task-course" required>
                 <option value="">Ders seç</option>
               </select>
             </div>
             <div class="task-name-field">
               <label for="task-name">Görev adı</label>
-              <input id="task-name" name="task" placeholder="Örn. 20 soru çöz" maxlength="140"
+              <input id="task-name" placeholder="Örn. 20 soru çöz" maxlength="140"
                 aria-describedby="task-error" required>
             </div>
             <div>
               <label for="task-due-date">Son tarih</label>
-              <input id="task-due-date" name="due-date" type="date" min="0001-01-01" max="9999-12-31"
+              <input id="task-due-date" type="date" min="0001-01-01" max="9999-12-31"
                 aria-describedby="task-error">
             </div>
             <div>
               <label for="task-priority">Öncelik</label>
-              <select id="task-priority" name="priority">
+              <select id="task-priority">
                 <option value="">Öncelik yok</option>
                 <option value="low">Düşük</option>
                 <option value="medium">Orta</option>

@@ -5,6 +5,7 @@ const progressDuration = 1000;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const courseForm = document.querySelector('#course-form');
+const courseFields = document.querySelector('#course-fields');
 const courseName = document.querySelector('#course-name');
 const courseNameLabel = document.querySelector('#course-name-label');
 const courseSubmit = document.querySelector('#course-submit');
@@ -43,11 +44,6 @@ let editingTask = null;
 let displayedProgress = 0;
 let targetProgress = 0;
 let progressFrame = null;
-
-renderCourses();
-renderCourseChoices();
-renderTasks();
-renderProgress(false);
 
 courseName.addEventListener('input', () => setFieldError(courseName, courseError, ''));
 taskName.addEventListener('input', clearTaskError);
@@ -144,6 +140,12 @@ taskForm.addEventListener('submit', (event) => {
   taskName.focus();
   announcement.textContent = `${title} görevi eklendi.`;
 });
+
+renderCourses();
+renderCourseChoices();
+renderTasks();
+renderProgress(false);
+courseFields.disabled = false;
 
 function loadPlan() {
   try {

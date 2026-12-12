@@ -198,12 +198,15 @@ form label {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.task-fields {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+.course-form-fields, .task-fields {
   min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+.task-fields {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
 }
 
 .course-actions, .task-actions {

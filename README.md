@@ -15,11 +15,13 @@ Study Planner is a Turkish-language web app for organizing courses and tracking 
 - Select **Düzenle** (Edit) next to a course or task. Select **Kaydet** (Save) to apply your changes or **Vazgeç** (Cancel) to discard them.
 - You can change a task's course, name, due date, or priority. Available priorities are low, medium, and high.
 - Renaming a course keeps its tasks attached. Select **Sil** (Delete) to remove a task or a course. If a course has tasks, the app shows how many it will remove and asks for confirmation.
-- Check a task's box to mark it complete. Uncheck it to mark it incomplete. The progress ring and percentage show the share of completed tasks across all courses. Both animate for about one second when the percentage changes. The browser's reduced-motion preference disables the animation.
+- Check a task's box to mark it complete. Uncheck it to mark it incomplete. The progress ring and percentage show the share of completed tasks across all courses. Both animate for about one second when the percentage changes. If your browser detects a reduced-motion preference, such as a device accessibility setting, the values update immediately.
 
 ## Saved data
 
-The app saves your plan in your browser. To pick up where you left off, open the same copy of `index.html` using the same browser and profile. Clearing site data may erase the plan. Tasks saved in an earlier version keep their original details and completion status. You can add a due date or priority by editing a task.
+The app saves your plan in your browser when local storage is available. When you open `index.html` directly, support for saving data for local files depends on your browser and its settings. To find a saved plan, open the same copy of `index.html` using the same browser and profile. Clearing site data may erase the plan.
+
+Tasks saved in an earlier version keep their original details and completion status. You can add a due date or priority by editing a task.
 
 ## Project files
 

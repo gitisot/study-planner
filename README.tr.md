@@ -15,11 +15,13 @@ Study Planner, derslerini düzenlemek ve çalışma görevlerini takip etmek iç
 - Bir dersin veya görevin yanındaki **Düzenle** düğmesine bas. Değişiklikleri uygulamak için **Kaydet**, düzenlemeden çıkmak için **Vazgeç** düğmesini kullan.
 - Bir görevin dersini, adını, son tarihini ve önceliğini değiştirebilirsin. Öncelik için düşük, orta ve yüksek seçenekleri vardır.
 - Dersin adını değiştirdiğinde görevler o derse bağlı kalır. Görevi veya dersi kaldırmak için **Sil** düğmesine bas. Dersin görevleri varsa uygulama kaç görevin silineceğini gösterir ve onayını ister.
-- Görevin yanındaki kutuyu işaretleyerek görevi tamamla. Gerekirse işareti kaldırabilirsin. Üstteki halka ve yüzde, tüm derslerde tamamlanan görevlerin oranını gösterir. Oran değiştiğinde ikisi de yaklaşık bir saniyede güncellenir. Tarayıcıda hareketi azaltma tercihi açıksa değerler doğrudan güncellenir.
+- Görevin yanındaki kutuyu işaretleyerek görevi tamamla. Gerekirse işareti kaldırabilirsin. Üstteki halka ve yüzde, tüm derslerde tamamlanan görevlerin oranını gösterir. Oran değiştiğinde ikisi de yaklaşık bir saniyede güncellenir. Tarayıcı, cihazının erişilebilirlik ayarları gibi bir kaynaktan hareketi azaltma tercihini algılarsa değerler doğrudan güncellenir.
 
 ## Kayıtlar nerede saklanır?
 
-Plan tarayıcıda saklanır. Kaldığın yerden devam etmek için aynı `index.html` dosyasını aynı tarayıcı ve profilde aç. Tarayıcıdaki site verilerini temizlersen plan silinebilir. Önceki sürümde kayıtlı görevlerin bilgileri ve tamamlanma durumları korunur. Bu görevlere son tarih veya öncelik eklemek için **Düzenle** düğmesini kullan.
+Yerel depolama kullanılabiliyorsa plan tarayıcıda saklanır. `index.html` dosyasını çift tıklayarak açtığında kayıtların saklanması kullandığın tarayıcıya ve ayarlarına bağlıdır. Kayıtlı planı açmak için aynı `index.html` dosyasını aynı tarayıcı ve profilde aç. Tarayıcıdaki site verilerini temizlersen plan silinebilir.
+
+Önceki sürümde kayıtlı görevlerin bilgileri ve tamamlanma durumları korunur. Bu görevlere son tarih veya öncelik eklemek için **Düzenle** düğmesini kullan.
 
 ## Dosyalar ne işe yarar?
 
