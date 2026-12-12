@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner | Ders Çalışma Planlayıcısı</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container brand">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span>Study Planner</span>
+    </div>
+  </header>
+
+  <main class="container dashboard">
+    <section class="overview" aria-labelledby="page-title">
+      <div class="overview-copy">
+        <h1 id="page-title">Çalışma planım</h1>
+        <p id="progress-summary"><span id="completed-count">0</span> / <span id="task-count">0</span> görev tamamlandı</p>
+      </div>
+
+      <div class="overview-progress">
+        <div id="progress-ring" class="progress-ring" role="progressbar" aria-labelledby="progress-label"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-describedby="progress-summary">
+          <span id="progress-percent" aria-hidden="true">%0</span>
+        </div>
+        <span id="progress-label">Genel ilerleme</span>
+      </div>
+    </section>
+
+    <p id="storage-message" class="storage-message" role="alert" hidden></p>
+    <p id="announcement" class="visually-hidden" role="status"></p>
+
+    <div class="workspace">
+      <section class="panel courses-panel" aria-labelledby="courses-title">
+        <h2 id="courses-title">Dersler</h2>
+
+        <form id="course-form" novalidate>
+          <label for="course-name">Ders adı</label>
+          <div class="course-fields">
+            <input id="course-name" name="course" placeholder="Örn. Matematik" maxlength="60"
+              aria-describedby="course-error" required>
+            <button class="button" type="submit">Ders ekle</button>
+          </div>
+          <p id="course-error" class="form-error" hidden></p>
+        </form>
+
+        <p id="courses-empty" class="course-empty">Henüz ders eklenmedi.</p>
+        <ul id="courses" class="course-list" role="list" hidden></ul>
+      </section>
+
+      <section class="panel tasks-panel" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">Görevler</h2>
+
+        <form id="task-form" novalidate>
+          <fieldset id="task-fields" class="task-fields" disabled>
+            <legend class="visually-hidden">Yeni görev</legend>
+            <div class="task-course-field">
+              <label for="task-course">Ders</label>
+              <select id="task-course" name="course" required>
+                <option value="">Ders seç</option>
+              </select>
+            </div>
+            <div class="task-name-field">
+              <label for="task-name">Görev adı</label>
+              <input id="task-name" name="task" placeholder="Örn. 20 soru çöz" maxlength="140"
+                aria-describedby="task-error" required>
+            </div>
+            <button class="button" type="submit">Görev ekle</button>
+          </fieldset>
+          <p id="task-error" class="form-error" hidden></p>
+        </form>
+
+        <div id="tasks-empty" class="task-empty">
+          <span class="empty-mark" aria-hidden="true"><span></span></span>
+          <p>Henüz görev yok</p>
+          <p id="tasks-empty-hint">Görev eklemek için önce bir ders ekle.</p>
+        </div>
+        <ul id="tasks" class="task-list" role="list" hidden></ul>
+      </section>
+    </div>
+  </main>
+
+  <template id="task-template">
+    <li class="task-item">
+      <label class="task-toggle">
+        <input type="checkbox">
+        <span class="task-details">
+          <span class="task-title"></span>
+          <span class="task-course"></span>
+        </span>
+      </label>
+      <button class="delete-button" type="button">Sil</button>
+    </li>
+  </template>
+</body>
+</html>
