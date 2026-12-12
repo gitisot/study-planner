@@ -1,22 +1,28 @@
 # Study Planner
 
-Study Planner, derslerini ve derslere ait görevlerini takip edebileceğin Türkçe bir çalışma planlayıcısıdır.
+[Türkçe kullanım kılavuzu](README.tr.md)
 
-## Nasıl açılır?
+Study Planner is a Turkish-language web app for organizing courses and tracking study tasks. It uses HTML, CSS, and JavaScript and runs without an internet connection or installation.
 
-1. `study-planner` klasörünü aç.
-2. `index.html` dosyasına çift tıkla. Dosya tarayıcıda açılır.
-3. Dersinin adını yaz ve **Ders ekle** düğmesine bas.
-4. **Görevler** bölümünde dersi seç, görev adını yaz ve **Görev ekle** düğmesine bas.
+## Getting started
 
-Bir görevi bitirdiğinde yanındaki kutuyu işaretle. İşareti tekrar kaldırabilirsin. Bir görevi kaldırmak için yanındaki **Sil** düğmesini kullan. Üstteki yüzde, bütün derslerdeki tamamlanan görevlerin toplam görev sayısına oranıdır.
+1. Open the `study-planner` folder and double-click `index.html` to open it in your browser.
+2. Enter a course name in **Dersler** (Courses) and select **Ders ekle** (Add course).
+3. In **Görevler** (Tasks), choose a course and enter a task name. You can also set **Son tarih** (Due date) and **Öncelik** (Priority). Select **Görev ekle** (Add task).
 
-Kurulum ve internet bağlantısı gerekmez. Plan tarayıcıda saklanır. Kaldığın yerden devam etmek için `index.html` dosyasını aynı tarayıcı ve profilde, aynı konumdan aç. Tarayıcıdaki kayıtlı site verilerini temizlersen plan silinebilir.
+## Managing your plan
 
-## Dosyalar ne işe yarar?
+- Select **Düzenle** (Edit) next to a course or task. Select **Kaydet** (Save) to apply your changes or **Vazgeç** (Cancel) to discard them.
+- You can change a task's course, name, due date, or priority. Available priorities are low, medium, and high.
+- Renaming a course keeps its tasks attached. Select **Sil** (Delete) to remove a task or a course. If a course has tasks, the app shows how many it will remove and asks for confirmation.
+- Check a task's box to mark it complete. Uncheck it to mark it incomplete. The progress ring and percentage show the share of completed tasks across all courses. Both animate for about one second when the percentage changes. The browser's reduced-motion preference disables the animation.
 
-- `index.html` sayfadaki başlıkları, formları ve listeleri oluşturur.
-- `styles.css` sayfanın renklerini ve yerleşimini belirler, görünümü ekran boyutuna uyarlar.
-- `script.js` dersleri ve görevleri yönetir, ilerlemeyi hesaplar ve planı tarayıcıya kaydeder.
-- `README.md` bu kullanım kılavuzudur.
+## Saved data
 
+The app saves your plan in your browser. To pick up where you left off, open the same copy of `index.html` using the same browser and profile. Clearing site data may erase the plan. Tasks saved in an earlier version keep their original details and completion status. You can add a due date or priority by editing a task.
+
+## Project files
+
+- `index.html` contains the page, forms, and list templates.
+- `styles.css` defines the appearance and adapts the layout to narrower screens.
+- `script.js` handles editing, saving, and progress updates.

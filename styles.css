@@ -56,6 +56,18 @@ button {
   letter-spacing: -0.025em;
 }
 
+.brand-title {
+  white-space: nowrap;
+}
+
+.brand-byline {
+  margin-inline-start: 0.3em;
+  color: #63756d;
+  font-size: 0.875rem;
+  font-weight: 300;
+  letter-spacing: normal;
+}
+
 .brand-mark {
   display: grid;
   width: 38px;
@@ -182,16 +194,31 @@ form label {
   grid-template-columns: minmax(0, 1fr) auto;
 }
 
+#course-form.is-editing .course-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .task-fields {
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
+.course-actions, .task-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.task-actions {
+  grid-column: 1 / -1;
+}
+
 .course-fields input, .task-fields input, select {
   width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 8px 11px;
   border: 1px solid #b8c9be;
@@ -263,10 +290,16 @@ input:disabled, select:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 4px 8px 4px 12px;
   border-radius: 9px;
   background: #eef4ef;
   font-size: 0.875rem;
+}
+
+.course-details {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
 }
 
 .course-name {
@@ -275,7 +308,6 @@ input:disabled, select:disabled {
 }
 
 .course-count {
-  flex-shrink: 0;
   color: var(--muted);
 }
 
@@ -376,21 +408,60 @@ input:disabled, select:disabled {
   text-decoration: line-through;
 }
 
-.task-course {
+.task-course, .task-meta {
   color: var(--muted);
   font-size: 0.8125rem;
 }
 
-.delete-button {
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.task-priority {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #e7f1e9;
+  color: var(--primary-hover);
+  font-weight: 650;
+}
+
+.task-priority[data-priority="medium"] {
+  background: #fcf0d8;
+  color: #684512;
+}
+
+.task-priority[data-priority="high"] {
+  background: #fff1ed;
+  color: var(--danger);
+}
+
+.item-actions {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.edit-button, .delete-button, .cancel-button {
   min-width: 44px;
   min-height: 44px;
   padding: 0 8px;
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--danger);
+  color: var(--primary);
   font-size: 0.875rem;
   font-weight: 650;
+}
+
+.edit-button:hover, .cancel-button:hover {
+  background: #e7f1e9;
+}
+
+.delete-button {
+  color: var(--danger);
 }
 
 .delete-button:hover {
@@ -458,5 +529,22 @@ input:disabled, select:disabled {
 
   .task-fields {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .task-actions .button {
+    flex: 1;
+  }
+
+  .task-item {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .task-toggle {
+    flex: 1 0 100%;
+  }
+
+  .task-item .item-actions {
+    margin-left: auto;
   }
 }

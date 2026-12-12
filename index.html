@@ -11,7 +11,7 @@
   <header class="site-header">
     <div class="container brand">
       <span class="brand-mark" aria-hidden="true"><span></span></span>
-      <span>Study Planner</span>
+      <span class="brand-title">Study Planner <span class="brand-byline">by gitisot</span></span>
     </div>
   </header>
 
@@ -39,11 +39,14 @@
         <h2 id="courses-title">Dersler</h2>
 
         <form id="course-form" novalidate>
-          <label for="course-name">Ders adı</label>
+          <label id="course-name-label" for="course-name">Ders adı</label>
           <div class="course-fields">
             <input id="course-name" name="course" placeholder="Örn. Matematik" maxlength="60"
               aria-describedby="course-error" required>
-            <button class="button" type="submit">Ders ekle</button>
+            <div class="course-actions">
+              <button id="course-cancel" class="cancel-button" type="button" hidden>Vazgeç</button>
+              <button id="course-submit" class="button" type="submit">Ders ekle</button>
+            </div>
           </div>
           <p id="course-error" class="form-error" hidden></p>
         </form>
@@ -57,7 +60,7 @@
 
         <form id="task-form" novalidate>
           <fieldset id="task-fields" class="task-fields" disabled>
-            <legend class="visually-hidden">Yeni görev</legend>
+            <legend id="task-form-label" class="visually-hidden">Yeni görev</legend>
             <div class="task-course-field">
               <label for="task-course">Ders</label>
               <select id="task-course" name="course" required>
@@ -69,7 +72,24 @@
               <input id="task-name" name="task" placeholder="Örn. 20 soru çöz" maxlength="140"
                 aria-describedby="task-error" required>
             </div>
-            <button class="button" type="submit">Görev ekle</button>
+            <div>
+              <label for="task-due-date">Son tarih</label>
+              <input id="task-due-date" name="due-date" type="date" min="0001-01-01" max="9999-12-31"
+                aria-describedby="task-error">
+            </div>
+            <div>
+              <label for="task-priority">Öncelik</label>
+              <select id="task-priority" name="priority">
+                <option value="">Öncelik yok</option>
+                <option value="low">Düşük</option>
+                <option value="medium">Orta</option>
+                <option value="high">Yüksek</option>
+              </select>
+            </div>
+            <div class="task-actions">
+              <button id="task-cancel" class="cancel-button" type="button" hidden>Vazgeç</button>
+              <button id="task-submit" class="button" type="submit">Görev ekle</button>
+            </div>
           </fieldset>
           <p id="task-error" class="form-error" hidden></p>
         </form>
@@ -84,6 +104,19 @@
     </div>
   </main>
 
+  <template id="course-template">
+    <li class="course-item">
+      <span class="course-details">
+        <span class="course-name"></span>
+        <span class="course-count"></span>
+      </span>
+      <div class="item-actions">
+        <button class="edit-button" type="button">Düzenle</button>
+        <button class="delete-button" type="button">Sil</button>
+      </div>
+    </li>
+  </template>
+
   <template id="task-template">
     <li class="task-item">
       <label class="task-toggle">
@@ -91,9 +124,16 @@
         <span class="task-details">
           <span class="task-title"></span>
           <span class="task-course"></span>
+          <span class="task-meta" hidden>
+            <time class="task-due-date" hidden></time>
+            <span class="task-priority" hidden></span>
+          </span>
         </span>
       </label>
-      <button class="delete-button" type="button">Sil</button>
+      <div class="item-actions">
+        <button class="edit-button" type="button">Düzenle</button>
+        <button class="delete-button" type="button">Sil</button>
+      </div>
     </li>
   </template>
 </body>
