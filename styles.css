@@ -604,17 +604,37 @@ input:disabled, select:disabled {
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root, input::placeholder,
-  :where(.site-header, .brand-byline, .theme-toggle, .panel, input, select, .button,
-    .form-error, .storage-message, .course-item, .course-count, .course-empty, .task-empty,
-    .empty-mark, #tasks-empty-hint, .task-item, .task-title, .task-course, .task-meta,
-    .task-priority, .edit-button, .delete-button, .cancel-button) {
-    transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+@media (forced-colors: active) {
+  .theme-icon {
+    forced-color-adjust: none;
+    color: ButtonText;
   }
+}
 
+@media (prefers-reduced-motion: no-preference) {
   .theme-icon {
     transition: opacity 240ms ease, transform 240ms ease;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(root), ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-old(root), ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: theme-reveal 240ms ease-out both;
+  }
+
+  @keyframes theme-reveal {
+    from { clip-path: circle(0 at 100% 0); }
+    to { clip-path: circle(150vmax at 100% 0); }
   }
 }
 
