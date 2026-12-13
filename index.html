@@ -1,17 +1,35 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-theme-key="study-planner.theme">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Study Planner | Ders Çalışma Planlayıcısı</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      try {
+        if (localStorage.getItem(root.dataset.themeKey) === 'dark') {
+          root.dataset.theme = 'dark';
+        }
+      } catch {
+        // Use the default theme if storage is unavailable.
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script src="theme.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container brand">
       <span class="brand-mark" aria-hidden="true"><span></span></span>
       <span class="brand-title">Study Planner <span class="brand-byline">by gitisot</span></span>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Karanlık mod"
+        aria-pressed="false" title="Karanlık moda geç" hidden>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true"></span>
+        <span class="theme-icon theme-icon-sun" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
