@@ -1,14 +1,68 @@
 :root {
   color-scheme: light;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #172d28;
-  background: #f5f7f5;
+  color: var(--text);
+  background-color: var(--page);
+  --page: #f5f7f5;
+  --surface: #fff;
+  --text: #172d28;
   --muted: #4d625b;
+  --byline: #63756d;
   --line: #dce5df;
+  --focus-ring: #328763;
   --primary: #1d614e;
   --primary-hover: #134c3c;
   --mint: #d0f18e;
   --danger: #9d302b;
+  --danger-tint: #fff1ed;
+  --accent-tint: #e7f1e9;
+  --field-background: var(--surface);
+  --field-border: #b8c9be;
+  --field-disabled: #f2f5f2;
+  --placeholder: #5f7369;
+  --button-fill: var(--primary);
+  --button-hover: var(--primary-hover);
+  --button-text: #fff;
+  --button-disabled: #e8eee9;
+  --panel-shadow: 0 8px 22px rgb(23 45 40 / 4%);
+  --alert-background: #fff3ee;
+  --alert-border: #eac9bc;
+  --course-background: #eef4ef;
+  --empty-background: #f7faf7;
+  --empty-border: #c4d4c9;
+  --priority-medium-background: #fcf0d8;
+  --priority-medium-text: #684512;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #101a16;
+  --surface: #182720;
+  --text: #e9f2ed;
+  --muted: #b1c4ba;
+  --byline: #a8bdb1;
+  --line: #3a5347;
+  --focus-ring: #8ed9aa;
+  --primary: #a1e3b9;
+  --primary-hover: #c2efd3;
+  --danger: #ffbcb2;
+  --danger-tint: #422b29;
+  --accent-tint: #264136;
+  --field-background: #111e18;
+  --field-border: #6c8b7a;
+  --field-disabled: #213229;
+  --placeholder: #a2b8ab;
+  --button-hover: #b5efcb;
+  --button-text: #10271c;
+  --button-disabled: #2c4035;
+  --panel-shadow: 0 8px 22px rgb(0 0 0 / 20%);
+  --alert-background: #382723;
+  --alert-border: #80554b;
+  --course-background: #23372d;
+  --empty-background: #1c2e25;
+  --empty-border: #537260;
+  --priority-medium-background: #433722;
+  --priority-medium-text: #ffdda0;
 }
 
 *, *::before, *::after {
@@ -32,7 +86,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid #328763;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -43,7 +97,7 @@ button {
 
 .site-header {
   border-bottom: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
 }
 
 .brand {
@@ -57,19 +111,21 @@ button {
 }
 
 .brand-title {
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .brand-byline {
   margin-inline-start: 0.3em;
-  color: #63756d;
+  color: var(--byline);
   font-size: 0.875rem;
   font-weight: 300;
   letter-spacing: normal;
+  white-space: nowrap;
 }
 
 .brand-mark {
   display: grid;
+  flex: none;
   width: 38px;
   height: 38px;
   place-items: center;
@@ -92,6 +148,72 @@ button {
   height: 5px;
   border-block: 1px solid currentColor;
   content: "";
+}
+
+.theme-toggle {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 1px solid var(--field-border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.theme-toggle:hover {
+  background: var(--accent-tint);
+}
+
+.theme-icon {
+  grid-area: 1 / 1;
+}
+
+.theme-icon-moon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 5px -3px currentColor;
+  transform: rotate(-24deg);
+}
+
+.theme-icon-sun {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.theme-icon-sun::before, .theme-icon-sun::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  box-shadow: 0 -8px currentColor, 0 8px currentColor, -8px 0 currentColor, 8px 0 currentColor;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+.theme-icon-sun::after {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  opacity: 0;
+  transform: rotate(-24deg) scale(0.7);
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .dashboard {
@@ -167,8 +289,8 @@ button {
   padding: 24px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 8px 22px rgb(23 45 40 / 4%);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
 }
 
 .panel h2 {
@@ -224,19 +346,19 @@ form label {
   min-width: 0;
   min-height: 44px;
   padding: 8px 11px;
-  border: 1px solid #b8c9be;
+  border: 1px solid var(--field-border);
   border-radius: 9px;
-  background: #fff;
-  color: inherit;
+  background: var(--field-background);
+  color: var(--text);
 }
 
 input::placeholder {
-  color: #5f7369;
+  color: var(--placeholder);
 }
 
 input:disabled, select:disabled {
   border-color: var(--line);
-  background: #f2f5f2;
+  background: var(--field-disabled);
   color: var(--muted);
 }
 
@@ -245,19 +367,19 @@ input:disabled, select:disabled {
   padding: 9px 13px;
   border: 1px solid transparent;
   border-radius: 9px;
-  background: var(--primary);
-  color: #fff;
+  background: var(--button-fill);
+  color: var(--button-text);
   font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .button:hover {
-  background: var(--primary-hover);
+  background: var(--button-hover);
 }
 
 .button:disabled {
-  background: #e8eee9;
+  background: var(--button-disabled);
   color: var(--muted);
   cursor: default;
 }
@@ -271,9 +393,9 @@ input:disabled, select:disabled {
 .storage-message {
   margin-top: 16px;
   padding: 12px 16px;
-  border: 1px solid #eac9bc;
+  border: 1px solid var(--alert-border);
   border-radius: 9px;
-  background: #fff3ee;
+  background: var(--alert-background);
 }
 
 [aria-invalid="true"] {
@@ -295,7 +417,7 @@ input:disabled, select:disabled {
   gap: 8px;
   padding: 4px 8px 4px 12px;
   border-radius: 9px;
-  background: #eef4ef;
+  background: var(--course-background);
   font-size: 0.875rem;
 }
 
@@ -326,9 +448,9 @@ input:disabled, select:disabled {
   gap: 6px;
   margin-top: 20px;
   padding: 25px 16px;
-  border: 1px dashed #c4d4c9;
+  border: 1px dashed var(--empty-border);
   border-radius: 13px;
-  background: #f7faf7;
+  background: var(--empty-background);
   text-align: center;
 }
 
@@ -339,7 +461,7 @@ input:disabled, select:disabled {
   place-items: center;
   margin-bottom: 4px;
   border-radius: 50%;
-  background: #e7f1e9;
+  background: var(--accent-tint);
   color: var(--primary);
 }
 
@@ -403,6 +525,7 @@ input:disabled, select:disabled {
 }
 
 .task-title {
+  color: var(--text);
   font-weight: 650;
 }
 
@@ -426,18 +549,18 @@ input:disabled, select:disabled {
 .task-priority {
   padding: 2px 7px;
   border-radius: 6px;
-  background: #e7f1e9;
+  background: var(--accent-tint);
   color: var(--primary-hover);
   font-weight: 650;
 }
 
 .task-priority[data-priority="medium"] {
-  background: #fcf0d8;
-  color: #684512;
+  background: var(--priority-medium-background);
+  color: var(--priority-medium-text);
 }
 
 .task-priority[data-priority="high"] {
-  background: #fff1ed;
+  background: var(--danger-tint);
   color: var(--danger);
 }
 
@@ -460,7 +583,7 @@ input:disabled, select:disabled {
 }
 
 .edit-button:hover, .cancel-button:hover {
-  background: #e7f1e9;
+  background: var(--accent-tint);
 }
 
 .delete-button {
@@ -468,7 +591,7 @@ input:disabled, select:disabled {
 }
 
 .delete-button:hover {
-  background: #fff1ed;
+  background: var(--danger-tint);
 }
 
 .visually-hidden {
@@ -479,6 +602,20 @@ input:disabled, select:disabled {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root, input::placeholder,
+  :where(.site-header, .brand-byline, .theme-toggle, .panel, input, select, .button,
+    .form-error, .storage-message, .course-item, .course-count, .course-empty, .task-empty,
+    .empty-mark, #tasks-empty-hint, .task-item, .task-title, .task-course, .task-meta,
+    .task-priority, .edit-button, .delete-button, .cancel-button) {
+    transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+  }
+
+  .theme-icon {
+    transition: opacity 240ms ease, transform 240ms ease;
+  }
 }
 
 @media (max-width: 860px) {
@@ -493,6 +630,7 @@ input:disabled, select:disabled {
   }
 
   .brand {
+    gap: clamp(8px, 3vw, 12px);
     min-height: 62px;
   }
 
