@@ -44,3 +44,11 @@ npm test
 On Linux, use `npx playwright install --with-deps --only-shell chromium` to install browser system dependencies as well.
 
 See the [contribution guide](CONTRIBUTING.md) for submitting issues and pull requests.
+
+## Security
+
+Report vulnerabilities privately through GitHub. See the [security policy](SECURITY.md) for reporting instructions.
+
+## License
+
+Study Planner is available under the [MIT License](LICENSE). The separately installed Playwright npm packages use Apache-2.0, and the browser tools retain their own license notices.
