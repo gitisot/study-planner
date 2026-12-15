@@ -1,5 +1,7 @@
 # Study Planner
 
+[![CI](https://github.com/gitisot/study-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/gitisot/study-planner/actions/workflows/ci.yml)
+
 [Türkçe kullanım kılavuzu](README.tr.md)
 
 Study Planner is a Turkish-language web app for organizing courses and tracking study tasks. It uses HTML, CSS, and JavaScript and runs without an internet connection or installation.
@@ -28,3 +30,17 @@ Tasks saved in an earlier version keep their original details and completion sta
 - `index.html` contains the page, forms, and list templates.
 - `styles.css` defines the appearance and adapts the layout to narrower screens.
 - `script.js` handles editing, saving, and progress updates.
+
+## Development
+
+Install Node.js 24 and run the following commands from the repository root to test the app in Chromium.
+
+```sh
+npm ci
+npx playwright install --only-shell chromium
+npm test
+```
+
+On Linux, use `npx playwright install --with-deps --only-shell chromium` to install browser system dependencies as well.
+
+See the [contribution guide](CONTRIBUTING.md) for submitting issues and pull requests.
